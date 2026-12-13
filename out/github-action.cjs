@@ -87096,7 +87096,7 @@ var { OpenAIError: OpenAIError2, APIError: APIError4, APIConnectionError: APICon
 var OpenAiEngine = class {
   constructor(config6) {
     this.generateCommitMessage = async (messages) => {
-      const isReasoningModel = /^(o\d|gpt-5)/.test(this.config.model);
+      const isReasoningModel = /^(o\d|gpt-([5-9]|[1-9]\d))/.test(this.config.model);
       const params = isReasoningModel ? {
         model: this.config.model,
         messages,

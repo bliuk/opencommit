@@ -36,8 +36,8 @@ export class OpenAiEngine implements AiEngine {
   public generateCommitMessage = async (
     messages: Array<OpenAI.Chat.Completions.ChatCompletionMessageParam>
   ): Promise<string | null> => {
-    // Reasoning models (o-series, gpt-5) reject max_tokens and non-default sampling params.
-    const isReasoningModel = /^(o\d|gpt-5)/.test(this.config.model);
+    // Reasoning models (o-series, gpt-5 and later) reject max_tokens and non-default sampling params.
+    const isReasoningModel = /^(o\d|gpt-([5-9]|[1-9]\d))/.test(this.config.model);
     const params = isReasoningModel
       ? {
           model: this.config.model,

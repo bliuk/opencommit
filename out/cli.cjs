@@ -47718,7 +47718,7 @@ var package_default = {
     "dev:gemini": "OCO_AI_PROVIDER='gemini' ts-node ./src/cli.ts",
     build: "npx rimraf out && node esbuild.config.js",
     "build:push": "npm run build && git add . && git commit -m 'build' && git push",
-    deploy: "cp ./out/cli.cjs /Users/liu-b/.local/share/mise/installs/node/22.20.0/lib/node_modules/opencommit/out",
+    deploy: "cp ./out/cli.cjs /Users/liu-b/.local/share/mise/installs/node/22.23.4/lib/node_modules/opencommit/out",
     "deploy:build": "npm run build:push && git push --tags && npm run deploy",
     "deploy:patch": "npm version patch && npm run deploy:build",
     lint: "eslint src --ext ts && tsc --noEmit",
@@ -66525,7 +66525,7 @@ var { OpenAIError: OpenAIError2, APIError: APIError4, APIConnectionError: APICon
 var OpenAiEngine = class {
   constructor(config7) {
     this.generateCommitMessage = async (messages) => {
-      const isReasoningModel = /^(o\d|gpt-5)/.test(this.config.model);
+      const isReasoningModel = /^(o\d|gpt-([5-9]|[1-9]\d))/.test(this.config.model);
       const params = isReasoningModel ? {
         model: this.config.model,
         messages,
